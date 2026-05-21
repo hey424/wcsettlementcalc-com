@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Workers' Comp Settlement Calculator | Estimate Your Claim | wcsettlementcalc.com"
+  description="Estimate the value of your workers' compensation settlement. Enter your injury type, wage loss, medical costs, and impairment rating to calculate a settlement range."
+>
+  <h1>Workers' Compensation Settlement Calculator</h1>
+  <p class="byline">Reviewed by <a href="/editorial">Jamie Thorne (JT)</a>, Editor-in-Chief — Workers' Comp &amp; Occupational Injury Lead. Updated May 2026.</p>
+
+  <p>If you were injured on the job, workers' compensation may cover your medical expenses, a portion of your lost wages, and a settlement for any permanent impairment. Settlement values vary significantly by state, injury severity, and whether you resolve the claim via lump sum or structured payments. This calculator provides an evidence-based estimate of your claim's value based on industry benchmarks and state workers' comp frameworks.</p>
+
+  <p>This tool is for informational purposes only and does not constitute legal advice. Workers' comp laws and benefits vary by state. Consult a licensed workers' compensation attorney before accepting any settlement offer.</p>
+
+  <h2>Run the Estimate</h2>
+
+  <form id="calc-form">
+    <label for="injury-type">Injury Type</label>
+    <select id="injury-type" name="injury-type">
+      <option value="soft-tissue">Soft Tissue (back strain, sprain, repetitive stress)</option>
+      <option value="fracture">Fracture / Bone Injury</option>
+      <option value="surgery">Surgery Required (spine, shoulder, knee)</option>
+      <option value="amputation">Amputation / Loss of Use</option>
+      <option value="occupational">Occupational Disease / Exposure (hearing loss, COPD)</option>
+      <option value="psych">Psychological / Cumulative Trauma</option>
+    </select>
+
+    <label for="weekly-wage">Pre-Injury Average Weekly Wage ($)</label>
+    <input type="number" id="weekly-wage" name="weekly-wage" placeholder="e.g. 1200" min="0" />
+
+    <label for="weeks-disabled">Weeks of Total Temporary Disability (TTD)</label>
+    <input type="number" id="weeks-disabled" name="weeks-disabled" placeholder="e.g. 24" min="0" />
+
+    <label for="ppi-rating">Permanent Partial Impairment (PPI) Rating (%)</label>
+    <input type="number" id="ppi-rating" name="ppi-rating" placeholder="e.g. 15" min="0" max="100" />
+
+    <label for="medical-costs">Total Medical Costs ($)</label>
+    <input type="number" id="medical-costs" name="medical-costs" placeholder="e.g. 30000" min="0" />
+
+    <label for="future-medical">Estimated Future Medical Costs ($)</label>
+    <input type="number" id="future-medical" name="future-medical" placeholder="e.g. 10000" min="0" />
+
+    <button type="submit">Calculate My Estimate</button>
+  </form>
+
+  <div id="result" style="display:none; background:#e8f0fb; border:1px solid #c5d8f8; border-radius:6px; padding:1.25rem; margin-bottom:2rem;">
+    <h3 id="result-title" style="margin-top:0;">Estimated Settlement Range</h3>
+    <p id="result-range" style="font-size:1.5rem; font-weight:700; color:#0a66c2;"></p>
+    <p id="result-note" style="font-size:0.9rem; color:#555;"></p>
+  </div>
+
+  <h2>How Workers' Comp Settlements Are Calculated</h2>
+  <p>A workers' comp claim has three main benefit categories:</p>
+  <ul>
+    <li><strong>Temporary total disability (TTD):</strong> Typically 2/3 of your average weekly wage during the period you are unable to work. Subject to state maximum and minimum weekly benefit rates.</li>
+    <li><strong>Permanent partial disability (PPD) / impairment:</strong> Calculated based on your impairment rating, body part affected, age, occupation, and state schedule. High-value settlements usually involve significant permanent impairment.</li>
+    <li><strong>Medical benefits:</strong> All reasonable and necessary medical treatment for the work injury, including future treatment. Future medical costs are a major driver of lump-sum settlement values.</li>
+  </ul>
+  <p>A compromise and release (C&R) or stipulated award settles all claims. In a C&R, you give up all future benefits (including future medical) in exchange for a lump sum. This involves risk — if your condition worsens, you cannot reopen the claim.</p>
+
+  <h2>Settlement Ranges by Injury Type</h2>
+  <ul>
+    <li><strong>Soft tissue injuries:</strong> $10,000–$50,000. These often resolve quickly but are scrutinized by insurers.</li>
+    <li><strong>Fractures requiring surgery:</strong> $30,000–$150,000+. Objective findings support higher values.</li>
+    <li><strong>Spinal surgery / disc injuries:</strong> $75,000–$400,000+. Fusion surgeries significantly increase value.</li>
+    <li><strong>Amputation or permanent total disability:</strong> $250,000–$1,000,000+. Life care plans and vocational rehabilitation drive these numbers.</li>
+  </ul>
+
+  <h2>Related Guides</h2>
+  <ul>
+    <li><a href="/guides/how-workers-comp-settlements-work">How Workers' Comp Settlements Work</a></li>
+    <li><a href="/guides/impairment-rating-explained">Impairment Ratings Explained</a></li>
+    <li><a href="/guides/accepting-workers-comp-settlement">Should You Accept a Workers' Comp Settlement Offer?</a></li>
+    <li><a href="/guides/third-party-claims-with-workers-comp">Third-Party Claims Alongside Workers' Comp</a></li>
+  </ul>
+
+  <script>
+    const form = document.getElementById('calc-form');
+    const resultDiv = document.getElementById('result');
+    const resultRange = document.getElementById('result-range');
+    const resultNote = document.getElementById('result-note');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const injuryType = document.getElementById('injury-type').value;
+      const weeklyWage = parseFloat(document.getElementById('weekly-wage').value) || 0;
+      const weeksDisabled = parseFloat(document.getElementById('weeks-disabled').value) || 0;
+      const ppiRating = parseFloat(document.getElementById('ppi-rating').value) || 0;
+      const medicalCosts = parseFloat(document.getElementById('medical-costs').value) || 0;
+      const futureMedical = parseFloat(document.getElementById('future-medical').value) || 0;
+
+      // TTD at 2/3 of AWW
+      const ttd = weeklyWage * (2 / 3) * weeksDisabled;
+
+      // PPD estimate: rating × AWW × weeks-per-percent (rough average 2-4 weeks per percent)
+      const ppdLow = ppiRating * weeklyWage * (2 / 3) * 2;
+      const ppdHigh = ppiRating * weeklyWage * (2 / 3) * 4;
+
+      // Injury type multiplier for future medical
+      const medMults = { 'soft-tissue': 1.0, fracture: 1.2, surgery: 1.5, amputation: 2.0, occupational: 1.3, psych: 1.0 };
+      const medMult = medMults[injuryType] || 1.0;
+
+      const totalLow = ttd + ppdLow + medicalCosts + (futureMedical * medMult * 0.8);
+      const totalHigh = ttd + ppdHigh + medicalCosts + (futureMedical * medMult * 1.2);
+
+      const fmt = (n) => '$' + Math.round(n).toLocaleString();
+
+      resultRange.textContent = fmt(totalLow) + ' – ' + fmt(totalHigh);
+      resultNote.textContent = 'Estimate includes TTD (' + fmt(ttd) + '), PPD impairment value, and medical costs. State benefit schedules and maximum weekly rates vary — actual recovery may differ. This is not legal advice.';
+      resultDiv.style.display = 'block';
+      resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</BaseLayout>

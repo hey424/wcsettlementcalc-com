@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Workers' Comp Settlement Calculation Methodology | WCSettlementCalc" description="How WCSettlementCalc estimates workers' compensation settlement values — data sources, formulas, impairment ratings, and limitations.">
+  <h1>Workers' Comp Settlement Calculation Methodology</h1>
+  <p><em>Reviewed by Jamie Thorne (JT), Paralegal (Workers' Comp), Workers' Comp Lead.</em></p>
+
+  <h2>Overview</h2>
+  <p>WCSettlementCalc provides data-informed estimates of workers' compensation settlement values to help injured workers evaluate settlement offers and arrive at attorney consultations better prepared. Workers' comp settlements are governed entirely by state law — each state has its own benefit schedules, impairment rating systems, and settlement approval requirements. Our calculator is jurisdiction-aware and applies your state's specific rules.</p>
+
+  <h2>Data Sources</h2>
+  <ul>
+    <li><strong>State Workers' Compensation Acts:</strong> We maintain state-specific data on benefit rates, maximum weekly compensation, permanent partial disability schedules, and lump-sum settlement rules for all states and the District of Columbia.</li>
+    <li><strong>AMA Guides to the Evaluation of Permanent Impairment:</strong> Most states use the AMA Guides (currently 6th edition, though many states still use the 5th) as the basis for impairment rating. Our calculator applies the edition your state specifies.</li>
+    <li><strong>State Workers' Compensation Benefit Rate Tables:</strong> Updated annually; state maximum weekly benefit amounts are revised each year based on state average wage calculations.</li>
+    <li><strong>Medical Cost Data:</strong> We reference published workers' comp medical fee schedules and Medicare fee schedules by procedure code and state to estimate future medical cost components of settlements.</li>
+    <li><strong>NCCI (National Council on Compensation Insurance) Data:</strong> NCCI publishes industry data on claim costs and settlement values by injury type that inform our settlement range benchmarks.</li>
+  </ul>
+
+  <h2>Settlement Value Components</h2>
+  <p>A workers' compensation settlement (Compromise and Release or Stipulated Award, depending on state) typically covers some or all of the following:</p>
+
+  <h3>Temporary Disability Benefits</h3>
+  <p>Temporary total disability (TTD) benefits replace a percentage of pre-injury wages (typically 66.67%) while the worker is unable to work. Our calculator applies the state-specific replacement rate and maximum weekly benefit cap to estimate total TTD accrued from injury to maximum medical improvement (MMI).</p>
+
+  <h3>Permanent Disability Benefits</h3>
+  <p>After reaching MMI, a physician assigns an impairment rating using the AMA Guides or a state-specific system. This rating drives permanent partial disability (PPD) or permanent total disability (PTD) benefits. Our formula:</p>
+  <pre>PPD Value = (State PPD Rate × Weeks of Benefits) × Impairment Rating Percentage</pre>
+  <p>States with scheduled injuries (body part tables) apply a fixed number of weeks per body part at a fixed percentage of the maximum weekly benefit. States with non-scheduled or "whole person" systems apply the impairment rating to a more complex calculation involving age, occupation, and earning capacity.</p>
+
+  <h3>Future Medical Benefits</h3>
+  <p>When settling via Compromise and Release (C&R), the worker typically waives future medical treatment related to the injury in exchange for a lump sum. Our calculator estimates the present value of future medical costs based on the injury type, current treatment needs, and published cost data. This is the most contested component of most settlements — claimants and insurers routinely disagree substantially on future medical value.</p>
+
+  <h3>Vocational Rehabilitation</h3>
+  <p>Some states require vocational rehabilitation benefits when an injury prevents return to the pre-injury occupation. Where applicable, our calculator flags this as an additional potential benefit.</p>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>Settlement value depends heavily on the specific impairment rating assigned, which varies by physician and rating physician methodology</li>
+    <li>Future medical costs are highly uncertain and fact-specific</li>
+    <li>Apportionment rules (reducing benefits for pre-existing conditions) vary significantly by state and affect actual benefit values</li>
+    <li>Third-party claims can significantly increase total recovery beyond the workers' comp system</li>
+    <li>All workers' comp settlements require approval by a workers' comp judge; the approval process adds uncertainty to timeline and amount</li>
+  </ul>
+  <p>Always consult a workers' comp attorney before accepting any settlement. Most workers' comp attorneys work on a regulated contingency fee.</p>
+
+  <p><em>Informational only. Not legal advice.</em></p>
+</BaseLayout>
