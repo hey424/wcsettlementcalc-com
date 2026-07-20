@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadCapture from '../components/LeadCapture.astro';
 ---
 <BaseLayout
   title="Workers' Comp Settlement Calculator | Estimate Your Claim | wcsettlementcalc.com"
@@ -49,7 +50,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p id="result-note" style="font-size:0.9rem; color:#555;"></p>
   </div>
 
-  <h2>How Workers' Comp Settlements Are Calculated</h2>
+  
+
+  <LeadCapture caseType="workers_comp" caseTypeLabel="Workers Compensation" />
+<h2>How Workers' Comp Settlements Are Calculated</h2>
   <p>A workers' comp claim has three main benefit categories:</p>
   <ul>
     <li><strong>Temporary total disability (TTD):</strong> Typically 2/3 of your average weekly wage during the period you are unable to work. Subject to state maximum and minimum weekly benefit rates.</li>
@@ -68,10 +72,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <h2>Related Guides</h2>
   <ul>
-    <li><a href="/guides/how-workers-comp-settlements-work">How Workers' Comp Settlements Work</a></li>
-    <li><a href="/guides/impairment-rating-explained">Impairment Ratings Explained</a></li>
-    <li><a href="/guides/accepting-workers-comp-settlement">Should You Accept a Workers' Comp Settlement Offer?</a></li>
-    <li><a href="/guides/third-party-claims-with-workers-comp">Third-Party Claims Alongside Workers' Comp</a></li>
+    <li><a href="/guides/how-workers-comp-settlements-work/">How Workers' Comp Settlements Work</a></li>
+    <li><a href="/guides/impairment-rating-explained/">Impairment Ratings Explained</a></li>
+    <li><a href="/guides/accepting-workers-comp-settlement/">Should You Accept a Workers' Comp Settlement Offer?</a></li>
+    <li><a href="/guides/third-party-claims-with-workers-comp/">Third-Party Claims Alongside Workers' Comp</a></li>
   </ul>
 
   <script>
